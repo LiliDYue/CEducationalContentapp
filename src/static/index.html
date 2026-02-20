@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Educational Content Platform</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #440472, #9b59b6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            margin-top: 20px;
+        }
+
+        .main-container {
+            width: 95%;
+            max-width: 1000px;
+        }
+        
+        
+        .upload-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .upload-box h2 {
+            color: #6a0dad;
+            margin-bottom: 15px;
+        }
+
+        .upload-box .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px 0;
+        }
+
+        .upload-box .form-group label {
+            width: 130px;
+            text-align: right;
+            margin-right: 15px;
+            font-weight: bold;
+            color: #6a0dad;
+        }
+
+        .upload-box .form-group input,
+        .upload-box .form-group select {
+            width: 250px;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .upload-box .button-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+            margin-left: 60px;
+        }
+
+        .upload-box button {
+            width: 250px;             
+            padding: 10px;
+            background: #6a0dad;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;   
+            transition: all 0.3s ease;
+        }
+
+        .upload-box button:hover {
+            background: #4b0082;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        
+        .lists-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .list-box {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .list-box h2 {
+            color: #6a0dad;
+            margin-bottom: 15px;
+        }
+
+        .filter-div {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-div input {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 150px;
+        }
+
+        .filter-div button {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #6a0dad;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .filter-div button:hover {
+            background: #4b0082;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            font-weight: lighter;
+            font-size: small;
+            background:  #051e2e;
+            border-radius: 10px;
+            border-color: white;
+            color: white;
+            margin-top: 30px;
+        }
+
+        a {
+            color: #440472;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #4b0082;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- Subir el documento -->
+    <div class="upload-box">
+        <h2>📤 Subir Documento</h2>
+
+        <div class="form-group">
+            <label>Rol:</label>
+            <select id="role">
+                <option value="profesor">Profesor</option>
+                <option value="alumno">Alumno</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nickname:</label>
+            <input type="text" id="nickname">
+        </div>
+
+        <div class="form-group">
+            <label>Tema:</label>
+            <input type="text" id="topic">
+        </div>
+
+        <div class="form-group">
+            <label>Archivo:</label>
+            <input type="file" id="file">
+        </div>
+
+        <div class="button-container">
+            <button onclick="upload()">Subir Documento</button>
+        </div>
+    </div>
+
+    <!-- Lista de documentos con filtros y tabla -->
+    <div class="lists-container">
+
+        <!-- Profesores -->
+        <div class="list-box">
+            <h2>📚 Profesores</h2>
+
+            <div class="filter-div">
+                <input type="text" id="filterProfesorNickname" placeholder="Usuario">
+                <input type="text" id="filterProfesorTopic" placeholder="Tema">
+                <button onclick="loadFiles('profesor')">Aplicar Filtros</button>
+                <button onclick="loadFiles('profesor', true)">Mostrar Todos</button>
+            </div>
+
+            <table id="profesorTable">
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Tema</th>
+                        <th>Autor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Alumnos -->
+        <div class="list-box">
+            <h2>🎓 Alumnos</h2>
+
+            <div class="filter-div">
+                <input type="text" id="filterAlumnoNickname" placeholder="Usuario">
+                <input type="text" id="filterAlumnoTopic" placeholder="Tema">
+                <button onclick="loadFiles('alumno')">Aplicar Filtros</button>
+                <button onclick="loadFiles('alumno', true)">Mostrar Todos</button>
+            </div>
+
+            <table id="alumnoTable">
+                <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Tema</th>
+                        <th>Autor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+async function upload() {
+    const role = document.getElementById("role").value;
+    const nickname = document.getElementById("nickname").value;
+    const topic = document.getElementById("topic").value;
+    const file = document.getElementById("file").files[0];
+
+    if (!nickname || !topic || !file) {
+        alert("Completa todos los campos");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("role", role);
+    formData.append("nickname", nickname);
+    formData.append("topic", topic);
+    formData.append("file", file);
+
+    const response = await fetch("/upload", {
+        method: "POST",
+        body: formData
+    });
+
+    const result = await response.json();
+    alert(result.message || result.error);
+
+    loadFiles(role); 
+}
+
+async function loadFiles(section = "", showAll = false) {
+    let role = "";
+    let nickname = "";
+    let topic = "";
+
+    if(section === "profesor") {
+        role = "profesor";
+        if(!showAll) {
+            nickname = document.getElementById("filterProfesorNickname").value;
+            topic = document.getElementById("filterProfesorTopic").value;
+        }
+    } else if(section === "alumno") {
+        role = "alumno";
+        if(!showAll) {
+            nickname = document.getElementById("filterAlumnoNickname").value;
+            topic = document.getElementById("filterAlumnoTopic").value;
+        }
+    }
+
+    let url = `/list?role=${role}`;
+    if (nickname) url += `&nickname=${nickname}`;
+    if (topic) url += `&topic=${topic}`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    const profesorTableBody = document.querySelector("#profesorTable tbody");
+    const alumnoTableBody = document.querySelector("#alumnoTable tbody");
+
+    if(section === "profesor") profesorTableBody.innerHTML = "";
+    if(section === "alumno") alumnoTableBody.innerHTML = "";
+
+    data.files.forEach(file => {
+        const tr = document.createElement("tr");
+        const docTd = document.createElement("td");
+        const temaTd = document.createElement("td");
+        const autorTd = document.createElement("td");
+
+        const link = document.createElement("a");
+        link.href = `/view/${file.key}`;
+        link.target = "_blank";
+        link.innerText = file.filename;
+
+        docTd.appendChild(link);
+        temaTd.innerText = file.topic;
+        autorTd.innerText = file.nickname;
+
+        tr.appendChild(docTd);
+        tr.appendChild(temaTd);
+        tr.appendChild(autorTd);
+
+        if(file.role === "profesor") profesorTableBody.appendChild(tr);
+        if(file.role === "alumno") alumnoTableBody.appendChild(tr);
+    });
+}
+
+// Cargar todas las listas al inicio
+window.onload = () => {
+    loadFiles('profesor', true);
+    loadFiles('alumno', true);
+};
+</script>
+
+</body>
+</html>
